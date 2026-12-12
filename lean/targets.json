@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013604-E13A-SpectralGapBoundForPhaseShiftedHamiltonians",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $z\\in\\mathbb C$, define the two-qubit operator\n\n$$h(z)=|00\\rangle\\langle 00|+z|11\\rangle\\langle 00|+\\overline{z}|00\\rangle\\langle 11|+|z|^2|11\\rangle\\langle 11|.$$\n\nLet $h_{p,q}(z)$ act as $h(z)$ on the qubits at $p$ and $q$ and as the identity on all other qubits. Define the phase-shifted EPR-like Hamiltonian on the full $n$-qubit space by\n\n$$H_s(\\theta)=-\\sum_{\\{p,q\\}\\in E}h_{p,q}\\!\\left(s e^{i\\theta_{\\{p,q\\}}}\\right).$$\n\nList its eigenvalues in nondecreasing order with multiplicity as $\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_{2^n}$. Is it true that\n\n$$\\lambda_2-\\lambda_1\\ge 1-s^2$$\n\nfor every graph, parameter and assignment of edge phases specified above? For every star with at least three vertices, the gap equals $1-s^2$ for all allowed parameters and phases. The authors obtain the star gap at zero phase and show that edge phases preserve the entire spectrum on a tree.",
+          "title": "Does the spectral gap bound extend to phase-shifted EPR-like Hamiltonians?",
+          "value": "A positive answer would give a lower bound uniform over graph size and edge phases for each deformation parameter. The star equality shows that the proposed bound would be sharp at each allowed parameter."
+        },
+        "zh": {
+          "statement": "对 $z\\in\\mathbb C$，定义双量子比特算符\n\n$$h(z)=|00\\rangle\\langle 00|+z|11\\rangle\\langle 00|+\\overline{z}|00\\rangle\\langle 11|+|z|^2|11\\rangle\\langle 11|.$$\n\n令 $h_{p,q}(z)$ 在顶点 $p$ 和 $q$ 的量子比特上按 $h(z)$ 作用，在其余量子比特上按恒等算符作用。在整个 $n$ 量子比特空间上定义相移 EPR 型哈密顿量\n\n$$H_s(\\theta)=-\\sum_{\\{p,q\\}\\in E}h_{p,q}\\!\\left(s e^{i\\theta_{\\{p,q\\}}}\\right).$$\n\n将其本征值按非降序排列并计入重数，记为 $\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_{2^n}$。对上述每一个图、参数和边相位选择，是否都有\n\n$$\\lambda_2-\\lambda_1\\ge 1-s^2$$\n\n至少三个顶点的星图对所有允许的参数和相位都有谱隙等于 $1-s^2$。原作者计算了零相位星图的谱隙，并说明树上的边相位保持全谱。",
+          "title": "EPR 型哈密顿量的谱隙下界是否适用于任意边相位？",
+          "value": "若答案为肯定，则对每个允许的形变参数，谱隙下界统一适用于所有图规模和边相位选择。星图取等说明该下界对每个允许的参数都达到最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Wong",
+          "Sergey Bravyi",
+          "David Gosset",
+          "Yinchen Liu"
+        ],
+        "locator": "Section Five point Six, page twenty-six, Equation Seventy-Seven and the open question just before Numerical Study Three, specifically the extension of Conjecture Three. The original bound is Conjecture Three in Section Five point Five, page twenty-four.",
+        "path": "README.md",
+        "prior_credit": "Wong, Bravyi, Gosset and Liu proved the zero-phase star gap in Lemma Thirteen and gave the unitary equivalence for trees in Section Five point Six. These results give equality for stars with arbitrary edge phases. Numerical Study Three reports finite numerical tests of the universal bound.",
+        "revision": "76805dc1fea00b6d83535eb97f9fe7f8f7cff98a",
+        "sha256": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf"
+      },
+      "state": "preparing",
+      "target_digest": "cb3f9db218a4646d9ed86053ff033fdfd05fb58069f0227d541ad22834e596a5"
+    }
+  }
 }
