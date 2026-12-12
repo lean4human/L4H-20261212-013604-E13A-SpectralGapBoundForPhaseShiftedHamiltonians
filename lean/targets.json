@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则对每个允许的形变参数，谱隙下界统一适用于所有图规模和边相位选择。星图取等说明该下界对每个允许的参数都达到最优。"
         }
       },
+      "review": {
+        "boundary_cases": "Size two and deformation zero are included. Deformation one is outside the conjecture. Zero phases recover the original conjecture, and star equality begins at size three.",
+        "correspondence": {
+          "conclusion": "The second smallest eigenvalue minus the smallest is at least one minus the square of the deformation. A star with at least three vertices attains the bound at every allowed deformation and phase assignment.",
+          "correspondence": "Finite vertex labels, bit-string indices and increasing representatives encode the graph, tensor basis and edge data. The Hermitian eigenvalue enumeration keeps multiplicities and its first two sorted entries express the required gap.",
+          "definitions": "The embedding of the four two-qubit entries, the negative sum over undirected edges and the ordering of the full Hermitian spectrum reproduce the paper’s definitions.",
+          "hypotheses": "The graph is connected and simple with at least two vertices. The deformation is nonnegative and strictly below one. Every edge angle is independently assigned in the half-open interval from zero to a full turn.",
+          "reviewer": "site-review-blu7_1p9wRrRpDg4ePdVrx6oVKZTiVPdwNbsCjaGZMk",
+          "scope": "The independently posed extension of Conjecture Three is open in the paper. The paper establishes the sharpness example through the star computation and phase removal on trees.",
+          "source_statement": "Section Five point Six on page twenty-six explicitly asks whether Conjecture Three holds for the phase-shifted Hamiltonian of Equation Seventy-Seven. Conjecture Three on page twenty-four states the bound and its sharpness on stars."
+        },
+        "dependencies": "The review uses the conventions on pages sixteen, twenty, twenty-two and twenty-three, Conjecture Three on page twenty-four, and Equation Seventy-Seven and the question on page twenty-six. Sharpness uses Lemma Thirteen and the tree equivalence.",
+        "domains": "Vertex labels form a finite set, basis strings are binary, phase and deformation parameters are real, and matrix entries are complex.",
+        "evidence": {
+          "audit_sha256": "567eed684330fde3f2adcb0c285c2c9c869a3e4d0c60313a5d2f7770c1d9fdf7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fbaccfc7687668d2bfa53f94eb32258a4724225ac4c5630a1dc99bc4485537b"
+        },
+        "nonvacuity": "Connected graphs and allowed phase assignments exist at every stated size. Conjugate symmetry gives the Hermitian witness, and at least four indices ensure both list accesses refer to actual eigenvalues.",
+        "preparer": "site-publication-76805dc1fea00b6d83535eb97f9fe7f8f7cff98a",
+        "reviewer": "site-review-blu7_1p9wRrRpDg4ePdVrx6oVKZTiVPdwNbsCjaGZMk",
+        "source_sha256": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf",
+        "target_digest": "cb3f9db218a4646d9ed86053ff033fdfd05fb58069f0227d541ad22834e596a5"
+      },
       "source": {
         "authors": [
           "Benjamin Wong",
@@ -37,7 +61,7 @@
         "revision": "76805dc1fea00b6d83535eb97f9fe7f8f7cff98a",
         "sha256": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb3f9db218a4646d9ed86053ff033fdfd05fb58069f0227d541ad22834e596a5"
     }
   }
