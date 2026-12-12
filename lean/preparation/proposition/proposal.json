@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and let $G=(V,E)$ be a connected simple graph with $n$ vertices. Give each vertex one qubit. Take $s\\in[0,1)$ and choose an angle $\\theta_{\\{p,q\\}}\\in[0,2\\pi)$ for each edge $\\{p,q\\}\\in E$, with no constraint relating the angles on different edges.",
+      "id": "graph-and-qubit-domain",
+      "lean_fragment": "    ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and let $G=(V,E)$ be a connected simple graph with $n$ vertices. Give each vertex one qubit. Take $s\\in[0,1)$ and choose an angle $\\theta_{\\{p,q\\}}\\in[0,2\\pi)$ for each edge $\\{p,q\\}\\in E$, with no constraint relating the angles on different edges.",
+      "id": "deformation-and-edge-phases",
+      "lean_fragment": "      ∀ s : ℝ, 0 ≤ s → s < 1 → ∀ θ : Fin n → Fin n → ℝ,\n        (∀ p q : Fin n, p < q → G.Adj p q → 0 ≤ θ p q ∧ θ p q < 2 * Real.pi) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $z\\in\\mathbb C$, define the two-qubit operator\n\n$$h(z)=|00\\rangle\\langle 00|+z|11\\rangle\\langle 00|+\\overline{z}|00\\rangle\\langle 11|+|z|^2|11\\rangle\\langle 11|.$$\n\nLet $h_{p,q}(z)$ act as $h(z)$ on the qubits at $p$ and $q$ and as the identity on all other qubits. Define the phase-shifted EPR-like Hamiltonian on the full $n$-qubit space by",
+      "id": "local-operator",
+      "lean_fragment": "        let localTerm : Fin n → Fin n → ℂ → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n          fun p q z y x =>\n            if ∀ k : Fin n, k ≠ p → k ≠ q → y k = x k then\n              (if x p = 0 ∧ x q = 0 ∧ y p = 0 ∧ y q = 0 then 1 else 0) +\n              (if x p = 0 ∧ x q = 0 ∧ y p = 1 ∧ y q = 1 then z else 0) +\n              (if x p = 1 ∧ x q = 1 ∧ y p = 0 ∧ y q = 0 then (starRingEnd ℂ) z else 0) +\n              (if x p = 1 ∧ x q = 1 ∧ y p = 1 ∧ y q = 1 then\n                (Complex.normSq z : ℂ) else 0)\n            else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h_{p,q}(z)$ act as $h(z)$ on the qubits at $p$ and $q$ and as the identity on all other qubits. Define the phase-shifted EPR-like Hamiltonian on the full $n$-qubit space by\n\n$$H_s(\\theta)=-\\sum_{\\{p,q\\}\\in E}h_{p,q}\\!\\left(s e^{i\\theta_{\\{p,q\\}}}\\right).$$",
+      "id": "full-hamiltonian",
+      "lean_fragment": "        let H : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n          -(Finset.sum Finset.univ fun p : Fin n =>\n            Finset.sum Finset.univ fun q : Fin n =>\n              if p < q ∧ G.Adj p q then\n                localTerm p q ((s : ℂ) * Complex.exp ((θ p q : ℂ) * Complex.I))\n              else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List its eigenvalues in nondecreasing order with multiplicity as $\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_{2^n}$. Is it true that",
+      "id": "ordered-full-spectrum",
+      "lean_fragment": "        ∃ hH : H.IsHermitian,\n          let eigenvalues : List ℝ := (Finset.univ.val.map hH.eigenvalues).sort (· ≤ ·)\n          let gap := eigenvalues.getD 1 0 - eigenvalues.getD 0 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List its eigenvalues in nondecreasing order with multiplicity as $\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_{2^n}$. Is it true that\n\n$$\\lambda_2-\\lambda_1\\ge 1-s^2$$\n\nfor every graph, parameter and assignment of edge phases specified above? For every star with at least three vertices, the gap equals $1-s^2$ for all allowed parameters and phases. The authors obtain the star gap at zero phase and show that edge phases preserve the entire spectrum on a tree.",
+      "id": "universal-spectral-gap-bound",
+      "lean_fragment": "          let gap := eigenvalues.getD 1 0 - eigenvalues.getD 0 0\n          1 - s ^ 2 ≤ gap ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every star with at least three vertices, the gap equals $1-s^2$ for all allowed parameters and phases. The authors obtain the star gap at zero phase and show that edge phases preserve the entire spectrum on a tree.",
+      "id": "sharpness-on-stars",
+      "lean_fragment": "            (3 ≤ n →\n              (∃ c : Fin n, ∀ p q : Fin n,\n                G.Adj p q ↔ (p = c ∧ q ≠ c) ∨ (q = c ∧ p ≠ c)) →\n              gap = 1 - s ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76805dc1fea00b6d83535eb97f9fe7f8f7cff98a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the full-space Hamiltonian and its ordered spectrum with multiplicity. It asks for the bound of one minus the square of the deformation for every allowed input and records equality on stars.",
+      "credit": "Benjamin Wong, Sergey Bravyi, David Gosset and Yinchen Liu posed the extension in section five point six. Their star calculation and tree unitary equivalence give the sharpness example. They also tested the proposed universal bound numerically.",
+      "motivation": "The authors ask whether the spectral gap has a uniform lower bound at each deformation parameter when the interactions acquire independent edge phases. Such a bound would control the minimum gap along the adiabatic path.",
+      "statement": "For $z\\in\\mathbb C$, define the two-qubit operator\n\n$$h(z)=|00\\rangle\\langle 00|+z|11\\rangle\\langle 00|+\\overline{z}|00\\rangle\\langle 11|+|z|^2|11\\rangle\\langle 11|.$$\n\nLet $h_{p,q}(z)$ act as $h(z)$ on the qubits at $p$ and $q$ and as the identity on all other qubits. Define the phase-shifted EPR-like Hamiltonian on the full $n$-qubit space by\n\n$$H_s(\\theta)=-\\sum_{\\{p,q\\}\\in E}h_{p,q}\\!\\left(s e^{i\\theta_{\\{p,q\\}}}\\right).$$\n\nList its eigenvalues in nondecreasing order with multiplicity as $\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_{2^n}$. Is it true that\n\n$$\\lambda_2-\\lambda_1\\ge 1-s^2$$\n\nfor every graph, parameter and assignment of edge phases specified above? For every star with at least three vertices, the gap equals $1-s^2$ for all allowed parameters and phases. The authors obtain the star gap at zero phase and show that edge phases preserve the entire spectrum on a tree.",
+      "title": "Does the spectral gap bound extend to phase-shifted EPR-like Hamiltonians?"
+    },
+    "zh": {
+      "contribution": "冻结命题定义全量子比特空间上的哈密顿量，并按重数排列本征值。它询问对每种允许的输入，谱隙是否至少为一减形变参数的平方，并记录星图的取等情形。",
+      "credit": "Benjamin Wong、Sergey Bravyi、David Gosset 和 Yinchen Liu 在第五节第六小节提出这项推广。他们计算了零相位星图的谱隙，并给出树上相位变换的酉等价。普适下界的数值检验也来自原作者。",
+      "motivation": "原作者询问，各条边独立选择相位后，能否在每个形变参数下给出统一的谱隙下界。若成立，该界可控制这类哈密顿量在绝热路径上的最小谱隙。",
+      "statement": "对 $z\\in\\mathbb C$，定义双量子比特算符\n\n$$h(z)=|00\\rangle\\langle 00|+z|11\\rangle\\langle 00|+\\overline{z}|00\\rangle\\langle 11|+|z|^2|11\\rangle\\langle 11|.$$\n\n令 $h_{p,q}(z)$ 在顶点 $p$ 和 $q$ 的量子比特上按 $h(z)$ 作用，在其余量子比特上按恒等算符作用。在整个 $n$ 量子比特空间上定义相移 EPR 型哈密顿量\n\n$$H_s(\\theta)=-\\sum_{\\{p,q\\}\\in E}h_{p,q}\\!\\left(s e^{i\\theta_{\\{p,q\\}}}\\right).$$\n\n将其本征值按非降序排列并计入重数，记为 $\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_{2^n}$。对上述每一个图、参数和边相位选择，是否都有\n\n$$\\lambda_2-\\lambda_1\\ge 1-s^2$$\n\n至少三个顶点的星图对所有允许的参数和相位都有谱隙等于 $1-s^2$。原作者计算了零相位星图的谱隙，并说明树上的边相位保持全谱。",
+      "title": "EPR 型哈密顿量的谱隙下界是否适用于任意边相位？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013604-E13A-SpectralGapBoundForPhaseShiftedHamiltonians",
+  "review_scope": {
+    "boundary_cases": "Size two and deformation zero are included. Deformation one is outside the conjecture. Zero phases recover the original conjecture, and star equality begins at size three.",
+    "correspondence": {
+      "conclusion": "The second smallest eigenvalue minus the smallest is at least one minus the square of the deformation. A star with at least three vertices attains the bound at every allowed deformation and phase assignment.",
+      "correspondence": "Finite vertex labels, bit-string indices and increasing representatives encode the graph, tensor basis and edge data. The Hermitian eigenvalue enumeration keeps multiplicities and its first two sorted entries express the required gap.",
+      "definitions": "The embedding of the four two-qubit entries, the negative sum over undirected edges and the ordering of the full Hermitian spectrum reproduce the paper’s definitions.",
+      "hypotheses": "The graph is connected and simple with at least two vertices. The deformation is nonnegative and strictly below one. Every edge angle is independently assigned in the half-open interval from zero to a full turn.",
+      "reviewer": "site-review-blu7_1p9wRrRpDg4ePdVrx6oVKZTiVPdwNbsCjaGZMk",
+      "scope": "The independently posed extension of Conjecture Three is open in the paper. The paper establishes the sharpness example through the star computation and phase removal on trees.",
+      "source_statement": "Section Five point Six on page twenty-six explicitly asks whether Conjecture Three holds for the phase-shifted Hamiltonian of Equation Seventy-Seven. Conjecture Three on page twenty-four states the bound and its sharpness on stars."
+    },
+    "dependencies": "The review uses the conventions on pages sixteen, twenty, twenty-two and twenty-three, Conjecture Three on page twenty-four, and Equation Seventy-Seven and the question on page twenty-six. Sharpness uses Lemma Thirteen and the tree equivalence.",
+    "domains": "Vertex labels form a finite set, basis strings are binary, phase and deformation parameters are real, and matrix entries are complex.",
+    "nonvacuity": "Connected graphs and allowed phase assignments exist at every stated size. Conjugate symmetry gives the Hermitian witness, and at least four indices ensure both list accesses refer to actual eigenvalues.",
+    "preparer": "site-publication-76805dc1fea00b6d83535eb97f9fe7f8f7cff98a",
+    "reviewer": "site-review-blu7_1p9wRrRpDg4ePdVrx6oVKZTiVPdwNbsCjaGZMk",
+    "source_sha256": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf",
+    "target_digest": "cb3f9db218a4646d9ed86053ff033fdfd05fb58069f0227d541ad22834e596a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Wong",
+      "Sergey Bravyi",
+      "David Gosset",
+      "Yinchen Liu"
+    ],
+    "locator": "Section Five point Six, page twenty-six, Equation Seventy-Seven and the open question just before Numerical Study Three, specifically the extension of Conjecture Three. The original bound is Conjecture Three in Section Five point Five, page twenty-four.",
+    "path": "README.md",
+    "prior_credit": "Wong, Bravyi, Gosset and Liu proved the zero-phase star gap in Lemma Thirteen and gave the unitary equivalence for trees in Section Five point Six. These results give equality for stars with arbitrary edge phases. Numerical Study Three reports finite numerical tests of the universal bound.",
+    "revision": "76805dc1fea00b6d83535eb97f9fe7f8f7cff98a",
+    "sha256": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf"
+  },
+  "source_digest": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf",
+  "sources": {
+    "README.md": {
+      "sha256": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n : ℕ, 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n      ∀ s : ℝ, 0 ≤ s → s < 1 → ∀ θ : Fin n → Fin n → ℝ,\n        (∀ p q : Fin n, p < q → G.Adj p q → 0 ≤ θ p q ∧ θ p q < 2 * Real.pi) →\n        let localTerm : Fin n → Fin n → ℂ → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n          fun p q z y x =>\n            if ∀ k : Fin n, k ≠ p → k ≠ q → y k = x k then\n              (if x p = 0 ∧ x q = 0 ∧ y p = 0 ∧ y q = 0 then 1 else 0) +\n              (if x p = 0 ∧ x q = 0 ∧ y p = 1 ∧ y q = 1 then z else 0) +\n              (if x p = 1 ∧ x q = 1 ∧ y p = 0 ∧ y q = 0 then (starRingEnd ℂ) z else 0) +\n              (if x p = 1 ∧ x q = 1 ∧ y p = 1 ∧ y q = 1 then\n                (Complex.normSq z : ℂ) else 0)\n            else 0\n        let H : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n          -(Finset.sum Finset.univ fun p : Fin n =>\n            Finset.sum Finset.univ fun q : Fin n =>\n              if p < q ∧ G.Adj p q then\n                localTerm p q ((s : ℂ) * Complex.exp ((θ p q : ℂ) * Complex.I))\n              else 0)\n        ∃ hH : H.IsHermitian,\n          let eigenvalues : List ℝ := (Finset.univ.val.map hH.eigenvalues).sort (· ≤ ·)\n          let gap := eigenvalues.getD 1 0 - eigenvalues.getD 0 0\n          1 - s ^ 2 ≤ gap ∧\n            (3 ≤ n →\n              (∃ c : Fin n, ∀ p q : Fin n,\n                G.Adj p q ↔ (p = c ∧ q ≠ c) ∨ (q = c ∧ p ≠ c)) →\n              gap = 1 - s ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "cb3f9db218a4646d9ed86053ff033fdfd05fb58069f0227d541ad22834e596a5"
+  },
+  "target_id": "proposition"
+}

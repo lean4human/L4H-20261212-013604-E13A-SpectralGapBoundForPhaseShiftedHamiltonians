@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two-vertex connected graph is in the lower bound domain. The separate star implication starts at three vertices.",
+      "clause": "graph-and-qubit-domain",
+      "conclusion": "The graph and qubit assumptions give the common setting for the full-space lower bound and sharpness on stars.",
+      "definitions": "Fin n labels the vertices. Every computational basis vector assigns one binary value per vertex, giving one qubit per vertex.",
+      "dependencies": "Page sixteen supplies the graph model and one qubit per vertex. Conjecture Three supplies connectedness and the size threshold.",
+      "hypotheses": "The size and connectedness implications precede the parameter binders, so both conclusions use the same graph domain.",
+      "nonvacuity": "Every permitted size admits a connected graph, including a single edge at size two and a star at each larger size.",
+      "quantifiers": "The outer binders range over every natural vertex count at least two and every connected simple graph on that vertex set.",
+      "scope_and_credit": "Wong, Bravyi, Gosset and Liu give the graph model on page sixteen and pose the spectral statement on page twenty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero deformation and zero angles are included. The deformation value one and a full-turn phase lie outside the half-open intervals.",
+      "clause": "deformation-and-edge-phases",
+      "conclusion": "The admissible data feed the local complex coefficients in the Hamiltonian used by both conclusions.",
+      "definitions": "The real function on pairs represents undirected edge data by its value at the increasing representative of each adjacent pair.",
+      "dependencies": "Equation Seventy-Seven gives the edge-phase convention. The extension question inherits the deformation range of Conjecture Three.",
+      "hypotheses": "The real deformation is at least zero and strictly less than one. Every used phase is at least zero and strictly less than a full turn.",
+      "nonvacuity": "The all-zero phase assignment is allowed for each graph and parameter, and arbitrary independent edge choices extend to a function on pairs.",
+      "quantifiers": "For every allowed deformation, all edge-angle assignments are quantified. Each increasing adjacent pair can be set independently.",
+      "scope_and_credit": "The authors define the operator also at deformation one. Their open question invokes Conjecture Three, whose bound has the strict upper endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two vertices the other-bit test has no coordinates to constrain. At zero coefficient only the zero-to-zero entry remains on the edge.",
+      "clause": "local-operator",
+      "conclusion": "The branch sum realizes the paper’s two-qubit operator tensored with the identity on the remaining qubits.",
+      "definitions": "With columns as input and rows as output, the four entries are one from zero to zero, the coefficient from zero to eleven, its conjugate in reverse, and its squared modulus from eleven to eleven. Zero here denotes the two-bit zero state.",
+      "dependencies": "The four terms appear immediately before Equation Seventy-Seven. Equation Sixty-Three and its explanation specify the identity action on the other qubits.",
+      "hypotheses": "The Hamiltonian evaluates this local matrix on adjacent distinct vertices. The equality test on all other bits enforces the identity there.",
+      "nonvacuity": "When the other bits agree and both edge strings equal the two-bit zero state, the entry is one for every coefficient.",
+      "quantifiers": "The local matrix takes two vertex labels and a complex coefficient and gives an entry for every output and input bit string.",
+      "scope_and_credit": "This is the authors’ unnormalized two-qubit term, including its conjugate off-diagonal entry and its squared-modulus diagonal entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All phases set to zero recover the operators of Section Five point Four. At zero deformation the edge coefficient vanishes for every phase.",
+      "clause": "full-hamiltonian",
+      "conclusion": "The leading negative sign and the included local terms reproduce the full-space Hamiltonian of Equation Seventy-Seven.",
+      "definitions": "The adjacency and order test counts each undirected edge once. Each argument is the complex embedding of the deformation times the exponential of the imaginary unit times the edge angle.",
+      "dependencies": "The matrix uses the four-entry local term, complex exponential and a finite sum with zero contributions from the excluded pairs.",
+      "hypotheses": "The phase range conditions apply to exactly the increasing adjacent pairs read by the sum. The graph is simple and adjacency is symmetric.",
+      "nonvacuity": "Connected graphs of the allowed sizes have an edge, and the construction applies already to the minimal connected graph.",
+      "quantifiers": "For each graph, deformation and admissible phase assignment, the two finite sums range over the vertex labels of the whole graph.",
+      "scope_and_credit": "The authors define the phase-shifted Hamiltonian on page twenty-six. The computational basis represents its action on all qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are at least four eigenvalue indices. The fallback arguments of the list accesses have no effect, including when eigenvalues repeat.",
+      "clause": "ordered-full-spectrum",
+      "conclusion": "The difference is the second smallest full-space eigenvalue minus the smallest, counted with multiplicity as on pages twenty-two and twenty-three.",
+      "definitions": "The multiset maps every eigenvalue index and is sorted by the non-strict real order, keeping repetitions. The gap subtracts the entry at zero from the entry at one.",
+      "dependencies": "The spectrum uses the Hermitian eigenvalue enumeration in Mathlib, multiset mapping and sorting by the order on the reals.",
+      "hypotheses": "Each local term has conjugate off-diagonal entries and real diagonal entries. The negative edge sum is Hermitian under the same domain assumptions.",
+      "nonvacuity": "Conjugate symmetry gives a Hermitian witness for every input and the bit-string basis provides enough entries for both indices.",
+      "quantifiers": "The spectral definition follows all input binders. The proposition supplies a Hermitian witness for each resulting matrix.",
+      "scope_and_credit": "The authors use the full eigenvalue list before discussing parity restrictions. This clause implements the full-space ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound applies at size two and at zero deformation. Its right-hand side in the paper is positive for all permitted deformations.",
+      "clause": "universal-spectral-gap-bound",
+      "conclusion": "The bound is at most the gap, precisely the inequality direction of Conjecture Three and its phase-shifted extension.",
+      "definitions": "The proposed bound is one minus the square of the deformation. The gap is the difference of the first two full-space eigenvalues.",
+      "dependencies": "The inequality is Conjecture Three on page twenty-four with the Hamiltonian replaced as requested on page twenty-six. Numerical Study Three gives finite tests.",
+      "hypotheses": "The graph and half-open parameter conditions are in force. The star predicate occurs in the following conjunct.",
+      "nonvacuity": "Admissible data exist in each permitted size and the bound compares actual eigenvalues of the matrix defined above.",
+      "quantifiers": "The inequality covers every allowed connected graph, every admissible deformation and every independent assignment of edge phases.",
+      "scope_and_credit": "The four authors posed this extension. The related Lean four-cycle certificate settles the separate odd-weight equality in Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three-vertex star is included. The two-vertex graph remains in the bound domain while the sharpness implication starts at three.",
+      "clause": "sharpness-on-stars",
+      "conclusion": "The full-space gap equals one minus the square of the deformation on a star, giving sharpness of the proposed bound.",
+      "definitions": "A center is a vertex adjacent to every other vertex, with adjacency exactly when one endpoint is the center and the other endpoint is distinct.",
+      "dependencies": "Lemma Thirteen computes the zero-phase star gap. The tree unitary equivalence and footnote four preserve every eigenvalue with multiplicity on a star.",
+      "hypotheses": "The additional size and star hypotheses belong to sharpness. The common parameter and independent phase conditions remain in force.",
+      "nonvacuity": "Stars exist on every finite vertex set of size at least three and their adjacencies satisfy both the center predicate and connectedness.",
+      "quantifiers": "For each allowed graph of size at least three, a star center suffices for equality at every permitted deformation and edge phase assignment.",
+      "scope_and_credit": "Wong, Bravyi, Gosset and Liu supply both ingredients of arbitrary-phase star equality. The universal lower bound is the remaining open clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fbaccfc7687668d2bfa53f94eb32258a4724225ac4c5630a1dc99bc4485537b",
+  "repository": "lean4human/L4H-20261212-013604-E13A-SpectralGapBoundForPhaseShiftedHamiltonians",
+  "reviewer_operation": "site-review-blu7_1p9wRrRpDg4ePdVrx6oVKZTiVPdwNbsCjaGZMk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English frozen manuscript and both languages in the submitted publication payload cover every input and both conclusions of the selected extension. The clause anchors cover the graph and qubits, the deformation and edge angles, the four-entry local term and negative edge sum, the full spectrum with multiplicity, the universal gap inequality, and equality on stars of at least three vertices. The authors pose the extension on page twenty-six. Their Lemma Thirteen and tree equivalence give star equality, and Numerical Study Three supplies finite evidence for the open inequality.",
+  "source_digest": "d73954f450aab2ff5ee4ad888e056f53b6b205d63670d18c9e3bf90909ed9eaf",
+  "target_id": "proposition"
+}
